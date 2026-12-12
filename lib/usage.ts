@@ -1,0 +1,4 @@
+import { supabaseAdmin } from "@/lib/supabase/admin";
+// Atomic RPC: a generation is charged once, on the server, before calling a provider.
+export async function consumeGeneration(userId:string){const db=supabaseAdmin(); const {data,error}=await db.rpc("consume_generation",{p_user_id:userId}); if(error) throw new Error("No se pudo validar el saldo de generaciones."); if(!data?.allowed) return {allowed:false,used:data?.used??0,limit:data?.daily_limit??3}; return {allowed:true,used:data.used,limit:data.daily_limit};}
+export async function logGeneration(userId:string,kind:"image"|"video",prompt:string,status:string,providerId?:string){await supabaseAdmin().from("generations").insert({user_id:userId,kind,prompt,status,provider_id:providerId??null});}

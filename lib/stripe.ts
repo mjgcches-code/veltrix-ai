@@ -1,0 +1,1 @@
+import Stripe from "stripe"; export const stripe=()=>{if(!process.env.STRIPE_SECRET_KEY) throw new Error("Stripe no está configurado.");return new Stripe(process.env.STRIPE_SECRET_KEY);};

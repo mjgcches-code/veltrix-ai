@@ -1,0 +1,1 @@
+import type {Metadata} from "next";import "./globals.css";export const metadata:Metadata={title:"VELTRIX AI — Todo el poder de la IA",description:"Chat, imágenes y vídeo con inteligencia artificial en un solo lugar."};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="es"><body>{children}</body></html>}

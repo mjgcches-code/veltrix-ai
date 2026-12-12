@@ -1,0 +1,1 @@
+import type { NextConfig } from "next"; const config: NextConfig = { poweredByHeader:false, images:{remotePatterns:[{protocol:"https",hostname:"*.supabase.co"},{protocol:"https",hostname:"fal.media"}]} }; export default config;

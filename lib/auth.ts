@@ -1,0 +1,1 @@
+import {supabaseServer} from "@/lib/supabase/server"; export async function requireUser(){const db=await supabaseServer();const {data:{user},error}=await db.auth.getUser();if(error||!user)throw new Error("UNAUTHORIZED");return user;} export function isAdmin(id:string){return (process.env.ADMIN_USER_IDS||"").split(",").map(x=>x.trim()).includes(id);}
